@@ -4,30 +4,19 @@
   var root = document.documentElement;
 
 
-  /* ---- language (en default = the English text in the HTML; te / kn from i18n.js) ---- */
-  var nodes = document.querySelectorAll("[data-i18n],[data-i18n-html]");
-  var english = new Map();
-  nodes.forEach(function (n) { english.set(n, n.innerHTML); });
-
-  function setLang(lang) {
-    var dict = (window.I18N || {})[lang] || null;
-    nodes.forEach(function (n) {
-      var key = n.getAttribute("data-i18n") || n.getAttribute("data-i18n-html");
-      n.innerHTML = dict && dict[key] ? dict[key] : english.get(n);
-    });
-    root.lang = lang;
-    document.querySelectorAll(".lang button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-    });
-    try { localStorage.setItem("rg-lang", lang); } catch (e) {}
+  /* ---- language: each language is its own page (/ = English, /te/ = Telugu, /kn/ = Kannada)
+     so Google can find all three. The text is already in the page; the buttons just move between pages. ---- */
+  var PAGES = { en: "/", te: "/te/", kn: "/kn/" };
+  var pageLang = root.getAttribute("data-page-lang") || "en";
+  var asked = new URLSearchParams(location.search).get("lang");
+  if (asked && PAGES[asked] && asked !== pageLang && location.protocol !== "file:") {
+    location.replace(PAGES[asked] + location.hash);               // old ?lang=te links still work
   }
-  var q = new URLSearchParams(location.search).get("lang");
-  var saved = null;
-  try { saved = localStorage.getItem("rg-lang"); } catch (e) {}
-  var ok = ["en", "te", "kn"];
-  setLang(ok.indexOf(q) > -1 ? q : ok.indexOf(saved) > -1 ? saved : "en");
   document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+    b.setAttribute("aria-pressed", String(b.dataset.lang === pageLang));
+    b.addEventListener("click", function () {
+      if (b.dataset.lang !== pageLang) location.href = PAGES[b.dataset.lang] + location.hash;
+    });
   });
 
   /* ---- sticky nav: show the small brand once the big crest has scrolled away ---- */
