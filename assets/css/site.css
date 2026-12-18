@@ -591,3 +591,136 @@ html:is([lang="te"],[lang="kn"]) .nav a { font-family: var(--fb); }
 :root { --fd: "DM Serif Display", "Anek Telugu", Georgia, serif; --fb: "DM Sans", "Anek Telugu", "Anek Kannada", system-ui, sans-serif; }
 html[lang="te"] { --fd: "Anek Telugu", serif; --fb: "Anek Telugu", sans-serif; }
 html[lang="kn"] { --fd: "Anek Kannada", serif; --fb: "Anek Kannada", sans-serif; }
+
+/* ===== PHONE HEADER FIX (2026-12-18) =====
+   Phone: emblem always on the left of the pill, language + menu on the right,
+   brand name appears only after scroll. Stop sideways scroll from the hero ring. */
+html, body { overflow-x: clip; }
+.hero { overflow-x: clip; }
+@media (max-width: 1080px) {
+  .hdr .brand { visibility: visible; }
+  .hdr:not(.is-stuck) .brand__txt { display: none; }
+}
+@media (max-width: 640px) {
+  .hdr__pill { gap: 8px; padding: 7px 7px 7px 8px; }
+  .hdr .brand__mark { width: 42px; height: 42px; }
+  .hdr.is-stuck .brand__txt small { display: none; }
+  .hdr.is-stuck .brand__txt b { font-size: 15px; white-space: nowrap; }
+  .hdr__act { gap: 6px; }
+}
+@media (max-width: 400px) {
+  .hdr.is-stuck .brand__txt { display: none; }
+  .lang button { padding: 6px 7px; font-size: 11px; }
+}
+/* phone: number button never enters the header pill (bottom bar already has Call) */
+@media (max-width: 640px) {
+  .hdr .hdr__call, .hdr.is-stuck .hdr__call { display: none !important; }
+  .hdr__act { margin-left: auto; flex: none; }
+  .hdr .brand { flex: 0 1 auto; overflow: hidden; }
+  .mbar a { white-space: nowrap; font-size: 14.5px; }
+  html:is([lang="te"],[lang="kn"]) .mbar a { font-size: 13.5px; }
+}
+
+/* ===== TELUGU / KANNADA SPACING + PHONE ALIGNMENT (2026-12-18) =====
+   Indic letters have tall vowel signs above and below, so headings need more
+   line gap than English; phone layout centres every section head the same way. */
+html:is([lang="te"],[lang="kn"]) :is(h1, h2, h3, .h2, .hero h1, .tile h3, .step h3, .px__pane h3, .form h3, .faq summary, .about__quote) {
+  line-height: 1.42; letter-spacing: 0; text-wrap: balance;
+}
+html:is([lang="te"],[lang="kn"]) :is(p, li, .lead, .hero__p, .tile p, .step p, .faq p, .cta__info) { line-height: 1.75; }
+html:is([lang="te"],[lang="kn"]) .h2 { font-weight: 700; }
+html:is([lang="te"],[lang="kn"]) .eyebrow { text-transform: none; }
+html:is([lang="te"],[lang="kn"]) .hero__meta div span { font-size: 14px; line-height: 1.45; display: block; margin-top: 6px; }
+html:is([lang="te"],[lang="kn"]) .form label { font-size: 14px; }
+html:is([lang="te"],[lang="kn"]) .brand__txt small { font-size: 12.5px; }
+.h2, .hero h1 { text-wrap: balance; }
+
+@media (max-width: 640px) {
+  /* one alignment on phone: centred heads */
+  .sec__head { text-align: center; margin-bottom: 36px; }
+  .sec__head .lead { margin-inline: auto; }
+  .hero__copy { text-align: center; }
+  .hero__badge { margin-inline: auto; }
+  .hero__p { margin-inline: auto; }
+  .hero__cta { justify-content: center; }
+  .hero__meta { justify-content: space-between; gap: 10px; text-align: center; }
+  .hero__meta > div { flex: 1; }
+  .cta__l { text-align: center; padding: 44px 22px; }
+  .cta__btns { justify-content: center; }
+  .cta__info { justify-items: center; }
+  .about__grid > .rv:last-child { text-align: center; }
+  .about .lead { margin-inline: auto; }
+  .about__quote { border-left: 0; padding: 18px 6px 0; border-top: 1px solid var(--turmeric); max-width: 520px; margin-inline: auto; }
+  .about__list { width: max-content; max-width: 100%; margin-inline: auto; text-align: left; }
+  html:is([lang="te"],[lang="kn"]) .hero h1 { font-size: 34px; }
+  html:is([lang="te"],[lang="kn"]) .h2 { font-size: 29px; }
+  html:is([lang="te"],[lang="kn"]) .tile h3 { font-size: 21px; }
+  html:is([lang="te"],[lang="kn"]) .px__pane h3 { font-size: 25px; }
+  html:is([lang="te"],[lang="kn"]) .hero__p, html:is([lang="te"],[lang="kn"]) .lead { font-size: 16.5px; }
+}
+@media (max-width: 640px) { .solve__t { text-align: center; } }
+@media (max-width: 640px) {
+  .cta__btns { flex-direction: column; align-items: center; }
+  .cta__btns .btn { width: min(280px, 100%); justify-content: center; }
+  .foot .brand__txt small { white-space: normal; overflow: visible; }
+}
+@media (max-width: 640px) {
+  /* hero buttons: same stacked layout in every language */
+  .hero__cta { flex-direction: column; align-items: center; }
+  .hero__cta .btn { width: min(340px, 100%); justify-content: center; }
+  /* footer centred like the rest of the phone page */
+  .foot__grid { text-align: center; justify-items: center; gap: 30px; }
+  .foot .brand { justify-content: center; }
+  .foot__note { justify-content: center; text-align: center; }
+}
+
+/* Telugu/Kannada: gold gradient text is painted only inside its box, so vowel
+   signs above/below the letters were being cut. Give those boxes room. */
+html:is([lang="te"],[lang="kn"]) .crest__name b { line-height: 1.5; padding: .12em .1em .18em; letter-spacing: 0; }
+html:is([lang="te"],[lang="kn"]) :is(.hero h1 .gold, .h2 em, .crest__call > a, .cta__num) {
+  padding: .14em .04em .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+html:is([lang="te"],[lang="kn"]) .crest__name small { line-height: 1.5; }
+
+/* ===== FLOATING ROUND CALL + WHATSAPP (2026-12-18) =====
+   Medium round buttons in the two bottom corners, zooming in/out gently. */
+.mbar { display: none !important; }
+.fab { display: grid !important; position: fixed; bottom: 22px; z-index: 60; width: 60px; height: 60px; border-radius: 50%;
+  place-items: center; animation: fabPulse 1.8s ease-in-out infinite; }
+.fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; opacity: 0;
+  animation: fabRing 1.8s ease-out infinite; pointer-events: none; }
+.fab svg { width: 28px; height: 28px; }
+.fab--wa { right: 22px; left: auto; color: #25D366; background: linear-gradient(135deg, #2BD46F, #168A49);
+  box-shadow: 0 12px 28px -8px rgba(31, 175, 90, .75); }
+.fab--wa svg { fill: #fff; color: #fff; }
+.fab--call { left: 22px; right: auto; color: #FFC24A; background: linear-gradient(135deg, #FFF1C4, #FFD45C 45%, #E9A21F);
+  box-shadow: 0 12px 28px -8px rgba(233, 162, 31, .8); animation-delay: .9s; }
+.fab--call::after { animation-delay: .9s; }
+.fab--call svg { fill: #3A1604; color: #3A1604; }
+@keyframes fabPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes fabRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (max-width: 640px) {
+  .fab { width: 56px; height: 56px; bottom: 18px; }
+  .fab svg { width: 26px; height: 26px; }
+  .fab--wa { right: 16px; } .fab--call { left: 16px; }
+  .foot { padding-bottom: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .fab, .fab::after { animation: none; } }
+
+/* Telugu/Kannada sticky header brand: room for vowel signs, show the full sub-line */
+html:is([lang="te"],[lang="kn"]) .hdr .brand__txt { line-height: 1.45; }
+html:is([lang="te"],[lang="kn"]) .hdr .brand__txt b { line-height: 1.45; font-size: 17px; }
+html:is([lang="te"],[lang="kn"]) .hdr .brand__txt small { line-height: 1.6; font-size: 12px; overflow: visible; text-overflow: clip; padding-bottom: 1px; }
+.hdr.is-stuck .brand { flex: none; }
+/* desktop sticky header: menu words on one line, nothing spills out of the pill */
+.nav a { white-space: nowrap; }
+@media (max-width: 1400px) {
+  .nav a { padding: 9px 10px; }
+  .hdr.is-stuck .hdr__call { display: none; }
+}
+@media (max-width: 1240px) {
+  .hdr.is-stuck .brand__txt small { display: none; }
+  html:is([lang="te"],[lang="kn"]) .nav a { font-size: 14px; padding: 9px 8px; }
+}
+/* the floating round Call button is always on screen, so the sticky pill never needs its own */
+.hdr.is-stuck .hdr__call { display: none !important; }
