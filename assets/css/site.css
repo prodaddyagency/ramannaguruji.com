@@ -724,3 +724,8 @@ html:is([lang="te"],[lang="kn"]) .hdr .brand__txt small { line-height: 1.6; font
 }
 /* the floating round Call button is always on screen, so the sticky pill never needs its own */
 .hdr.is-stuck .hdr__call { display: none !important; }
+
+/* ProDaddy Agency credit line (footer) */
+.pd-credit { margin: 16px 0 0; padding-bottom: 6px; text-align: center; font-size: 13px; line-height: 1.7; opacity: .85; }
+.pd-credit a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pd-credit a.pd-url { font-weight: 500; text-decoration: none; letter-spacing: .3px; }
